@@ -641,17 +641,31 @@
     }).join('');
   }
 
-  function goHome() {
+    function goHome(fromPopState = false) {
     document.getElementById('workspace').style.display = 'none';
     document.getElementById('homeGrid').style.display = 'grid';
     document.getElementById('categoryTabs').style.display = 'flex';
     renderRecents();
+    if (!fromPopState && location.hash) {
+      history.pushState(null, '', location.pathname + location.search);
+    }
   }
+
+  window.addEventListener('popstate', function() {
+    const ws = document.getElementById('workspace');
+    if (ws && ws.style.display === 'block') {
+      goHome(true);
+    }
+  });
 
   function openTool(id) {
     const tool = tools.find(t => t.id === id);
     recents = [id, ...recents.filter(x => x !== id)].slice(0, 4);
     localStorage.setItem('tx_recents', JSON.stringify(recents));
+    if (location.hash !== '#' + id) {
+      history.pushState({ tool: id }, '', '#' + id);
+    }
+
 
     document.getElementById('homeGrid').style.display = 'none';
     document.getElementById('categoryTabs').style.display = 'none';
