@@ -3,222 +3,561 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="All-in-one tool site: Fancy Text Generator, Instagram DP Viewer, Password Generator, QR Code Generator, and YouTube Thumbnail Downloader.">
-  <title>ToolX Hub - All-in-One Tool Website</title>
-  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/9445/9445126.png">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.4.4/build/qrcode.min.js"></script>
+  <meta name="description" content="ToolX Hub - Free online utility tools: Image Compressor, JPG to PNG, Image Resizer, QR Generator, Word Counter, Case Converter, Age & EMI Calculator, PDF Merger, and Resume Builder.">
+  <title>ToolX Hub - All-in-One Free Online Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- External Libraries for QR Code & PDF Merger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(to right, #f9fafb, #dbeafe);
-      color: #111827;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
     header {
-      text-align: center;
-      padding: 2rem;
-      background-color: #0f172a;
-    }
-    header img {
-      width: 80px;
-    }
-    header h1 {
-      color: #38bdf8;
-      margin: 0.5rem 0 0;
-    }
-    header p {
-      color: #e2e8f0;
-      margin-top: 0.5rem;
-    }
-    nav {
-      text-align: center;
-      background: #2563eb;
-      padding: 0.5rem;
-    }
-    nav a {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #fff;
-      margin: 0 1rem;
-      text-decoration: none;
-      font-weight: 500;
+      padding: 2.5rem 1rem;
+      text-align: center;
     }
-    .section {
-      max-width: 700px;
-      background: white;
-      margin: 2rem auto;
-      padding: 2rem;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.4rem; }
+    header p { color: #cbd5e1; font-size: 0.95rem; max-width: 550px; margin: 0 auto 1.2rem; }
+    .search-box {
+      max-width: 450px;
+      margin: 0 auto;
     }
-    .section h2 {
-      color: #1e40af;
-    }
-    input[type="text"], input[type="number"] {
+    .search-box input {
       width: 100%;
-      padding: 0.7rem;
-      font-size: 1rem;
-      margin-top: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-    }
-    button {
-      margin-top: 10px;
-      padding: 10px 20px;
-      font-size: 1rem;
-      background: #2563eb;
-      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 99px;
       border: none;
-      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
       cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
-    .output, #qrcode {
-      margin-top: 15px;
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
+      border-color: var(--primary);
+    }
+    .card-icon {
+      font-size: 1.8rem;
+      background: #eff6ff;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 600; }
+    .card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Tool Workspace */
+    #workspace {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+    .back-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-btn:hover { background: #e2e8f0; }
+    .tool-title { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .tool-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 0.9rem 0 0.35rem; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="file"], textarea, select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+      margin-right: 0.5rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+    .btn-outline:hover { background: #dbeafe; }
+    .result-box {
+      margin-top: 1.3rem;
+      padding: 1.1rem;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
       text-align: center;
-      word-break: break-word;
     }
-    .social-share {
-      text-align: center;
-      margin-top: 2rem;
+    .stats-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
     }
-    .social-share a img {
-      width: 40px;
-      margin: 0 10px;
+    .stat-pill {
+      background: #eff6ff;
+      color: var(--primary-dark);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
     }
     footer {
       text-align: center;
-      padding: 1rem;
-      background: #0f172a;
-      color: #cbd5e1;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #resume-preview, #resume-preview * { visibility: visible; }
+      #resume-preview { position: absolute; left: 0; top: 0; width: 100%; border: none !important; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <img src="https://cdn-icons-png.flaticon.com/512/9445/9445126.png" alt="Logo">
-    <h1>ToolX Hub</h1>
-    <p>All-in-One Online Tools in One Place</p>
-  </header>
 
-  <nav>
-    <a href="#fancy">Fancy Text</a>
-    <a href="#dp">Insta DP</a>
-    <a href="#pass">Password</a>
-    <a href="#qr">QR Code</a>
-    <a href="#yt">YouTube Thumbnail</a>
-  </nav>
-
-  <section class="section" id="fancy">
-    <h2>📝 Fancy Text Generator</h2>
-    <input type="text" id="fancyInput" placeholder="Enter your text">
-    <button onclick="generateFancy()">Generate</button>
-    <div class="output" id="fancyResult"></div>
-  </section>
-
-  <section class="section" id="dp">
-    <h2>📸 Instagram DP Viewer</h2>
-    <input type="text" id="dpInput" placeholder="Enter Instagram username">
-    <button onclick="viewDP()">View DP</button>
-    <div class="output" id="dpResult"></div>
-  </section>
-
-  <section class="section" id="pass">
-    <h2>🔐 Password Generator</h2>
-    <input type="number" id="passLength" placeholder="Password length">
-    <button onclick="genPass()">Generate Password</button>
-    <div class="output" id="passResult"></div>
-  </section>
-
-  <section class="section" id="qr">
-    <h2>🔳 QR Code Generator</h2>
-    <input type="text" id="qrInput" placeholder="Enter URL or text">
-    <button onclick="generateQR()">Generate QR</button>
-    <div id="qrcode"></div>
-  </section>
-
-  <section class="section" id="yt">
-    <h2>📺 YouTube Thumbnail Downloader</h2>
-    <input type="text" id="ytInput" placeholder="Enter YouTube video URL">
-    <button onclick="getYTThumb()">Get Thumbnail</button>
-    <div class="output" id="ytResult"></div>
-  </section>
-
-  <div class="social-share">
-    <a href="https://wa.me/?text=https://instadown999.github.io/toolxhub/" target="_blank" title="Share on WhatsApp">
-      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
-    </a>
-    <a href="https://www.instagram.com/" target="_blank" title="Instagram">
-      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
-    </a>
-    <a href="https://www.facebook.com/sharer/sharer.php?u=https://instadown999.github.io/toolxhub/" target="_blank" title="Share on Facebook">
-      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
-    </a>
-    <a href="https://t.me/share/url?url=https://instadown999.github.io/toolxhub/" target="_blank" title="Telegram">
-      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram">
-    </a>
+<header>
+  <h1>⚡ ToolX Hub</h1>
+  <p>Fast, free, and secure browser-based utility tools. No file uploads to any server—100% private.</p>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search tools (e.g. PDF, QR, Image, EMI)..." onkeyup="filterTools()">
   </div>
+</header>
 
-  <footer>
-    <p>&copy; 2025 ToolX Hub. All rights reserved.</p>
-  </footer>
+<div class="container">
+  <!-- Home Grid -->
+  <div id="homeGrid" class="grid"></div>
 
-  <script>
-    function generateFancy() {
-      const text = document.getElementById("fancyInput").value;
-      const styled = [...text].map(c => {
-        const code = c.charCodeAt(0);
-        return (code >= 97 && code <= 122) ? String.fromCharCode(code + 119951 - 97) : c;
-      }).join("");
-      document.getElementById("fancyResult").innerText = styled;
+  <!-- Active Tool Workspace -->
+  <div id="workspace">
+    <button class="back-btn" onclick="goHome()">← All Tools</button>
+    <h2 class="tool-title" id="wsTitle"></h2>
+    <p class="tool-desc" id="wsDesc"></p>
+    <div id="wsBody"></div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 ToolX Hub • Free Online Utilities • Built for Speed & Privacy</p>
+</footer>
+
+<script>
+  const tools = [
+    { id: 'compress', icon: '🗜️', name: 'Image Compressor', desc: 'Reduce image file size without losing clarity.' },
+    { id: 'jpg2png', icon: '🔄', name: 'JPG to PNG Converter', desc: 'Convert JPG/WebP photos into high-quality PNG.' },
+    { id: 'resize', icon: '📐', name: 'Image Resizer', desc: 'Change image width and height in pixels.' },
+    { id: 'qr', icon: '📱', name: 'QR Code Generator', desc: 'Create instant downloadable QR codes for links & text.' },
+    { id: 'word', icon: '📝', name: 'Word Counter', desc: 'Count words, characters, and reading time live.' },
+    { id: 'case', icon: '🔠', name: 'Case Converter', desc: 'Convert text to UPPERCASE, lowercase, or Title Case.' },
+    { id: 'age', icon: '🎂', name: 'Age Calculator', desc: 'Calculate exact age in years, months, and days.' },
+    { id: 'emi', icon: '💰', name: 'EMI Calculator', desc: 'Calculate monthly loan EMI and total interest.' },
+    { id: 'pdf', icon: '📄', name: 'PDF Merger', desc: 'Combine multiple PDF files into one single PDF.' },
+    { id: 'resume', icon: '👔', name: 'Resume Builder', desc: 'Create a clean resume and save/print as PDF.' }
+  ];
+
+  const homeGrid = document.getElementById('homeGrid');
+  const workspace = document.getElementById('workspace');
+
+  function renderGrid(list = tools) {
+    homeGrid.innerHTML = list.map(t => `
+      <div class="card" onclick="openTool('${t.id}')">
+        <div class="card-icon">${t.icon}</div>
+        <h3>${t.name}</h3>
+        <p>${t.desc}</p>
+      </div>
+    `).join('');
+  }
+
+  function filterTools() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    renderGrid(tools.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q)));
+  }
+
+  function goHome() {
+    workspace.style.display = 'none';
+    homeGrid.style.display = 'grid';
+  }
+
+  function openTool(id) {
+    const tool = tools.find(t => t.id === id);
+    homeGrid.style.display = 'none';
+    workspace.style.display = 'block';
+    document.getElementById('wsTitle').textContent = `${tool.icon} ${tool.name}`;
+    document.getElementById('wsDesc').textContent = tool.desc;
+    const body = document.getElementById('wsBody');
+
+    if (id === 'compress') {
+      body.innerHTML = `
+        <label>Select Image (JPG / PNG / WebP)</label>
+        <input type="file" id="compFile" accept="image/*">
+        <label>Quality: <span id="qVal">70</span>%</label>
+        <input type="range" id="compQuality" min="10" max="95" value="70" oninput="document.getElementById('qVal').textContent=this.value">
+        <button class="btn" onclick="runCompress()">Compress Image</button>
+        <div id="compResult" class="result-box" style="display:none;"></div>
+      `;
     }
+    else if (id === 'jpg2png') {
+      body.innerHTML = `
+        <label>Select Image File</label>
+        <input type="file" id="pngFile" accept="image/*">
+        <button class="btn" onclick="runJpgToPng()">Convert to PNG</button>
+        <div id="pngResult" class="result-box" style="display:none;"></div>
+      `;
+    }
+    else if (id === 'resize') {
+      body.innerHTML = `
+        <label>Select Image</label>
+        <input type="file" id="resFile" accept="image/*" onchange="loadOrigDims(this)">
+        <div style="display:flex; gap:10px;">
+          <div style="flex:1;"><label>Width (px)</label><input type="number" id="resW" placeholder="e.g. 800"></div>
+          <div style="flex:1;"><label>Height (px)</label><input type="number" id="resH" placeholder="e.g. 600"></div>
+        </div>
+        <button class="btn" onclick="runResize()">Resize Image</button>
+        <div id="resResult" class="result-box" style="display:none;"></div>
+      `;
+    }
+    else if (id === 'qr') {
+      body.innerHTML = `
+        <label>Enter URL or Text</label>
+        <input type="text" id="qrText" placeholder="https://example.com or any message">
+        <button class="btn" onclick="runQR()">Generate QR Code</button>
+        <div id="qrResult" class="result-box" style="display:none;">
+          <div id="qrcode" style="display:flex; justify-content:center; margin-bottom:12px;"></div>
+          <button class="btn btn-outline" onclick="downloadQR()">Download QR PNG</button>
+        </div>
+      `;
+    }
+    else if (id === 'word') {
+      body.innerHTML = `
+        <label>Type or Paste Your Text</label>
+        <textarea id="wcInput" placeholder="Start typing here..." oninput="updateWordCount()"></textarea>
+        <div class="stats-row">
+          <div class="stat-pill">Words: <span id="wCount">0</span></div>
+          <div class="stat-pill">Characters: <span id="cCount">0</span></div>
+          <div class="stat-pill">Sentences: <span id="sCount">0</span></div>
+        </div>
+      `;
+    }
+    else if (id === 'case') {
+      body.innerHTML = `
+        <label>Enter Text</label>
+        <textarea id="caseInput" placeholder="Enter your text to transform..."></textarea>
+        <div>
+          <button class="btn" onclick="convertCase('upper')">UPPERCASE</button>
+          <button class="btn" onclick="convertCase('lower')">lowercase</button>
+          <button class="btn" onclick="convertCase('title')">Title Case</button>
+          <button class="btn btn-outline" onclick="copyText('caseInput')">Copy Text</button>
+        </div>
+      `;
+    }
+    else if (id === 'age') {
+      body.innerHTML = `
+        <label>Date of Birth</label>
+        <input type="date" id="dobInput">
+        <button class="btn" onclick="calcAge()">Calculate Age</button>
+        <div id="ageResult" class="result-box" style="display:none;"></div>
+      `;
+    }
+    else if (id === 'emi') {
+      body.innerHTML = `
+        <label>Loan Amount (₹)</label>
+        <input type="number" id="loanAmt" placeholder="e.g. 500000">
+        <label>Annual Interest Rate (%)</label>
+        <input type="number" id="loanRate" step="0.1" placeholder="e.g. 8.5">
+        <label>Tenure (Years)</label>
+        <input type="number" id="loanYears" placeholder="e.g. 5">
+        <button class="btn" onclick="calcEMI()">Calculate EMI</button>
+        <div id="emiResult" class="result-box" style="display:none;"></div>
+      `;
+    }
+    else if (id === 'pdf') {
+      body.innerHTML = `
+        <label>Select 2 or More PDF Files</label>
+        <input type="file" id="pdfFiles" accept="application/pdf" multiple>
+        <button class="btn" onclick="mergePDFs()">Merge PDFs</button>
+        <div id="pdfResult" class="result-box" style="display:none;"></div>
+      `;
+    }
+    else if (id === 'resume') {
+      body.innerHTML = `
+        <label>Full Name</label><input type="text" id="rName" placeholder="Rajan Kumar" oninput="renderResume()">
+        <label>Role / Title</label><input type="text" id="rRole" placeholder="Web Developer" oninput="renderResume()">
+        <label>Phone & Email</label><input type="text" id="rContact" placeholder="+91 9876543210 | email@example.com" oninput="renderResume()">
+        <label>Professional Summary</label><textarea id="rSummary" style="min-height:70px;" placeholder="Brief summary about your experience..." oninput="renderResume()"></textarea>
+        <label>Skills (comma separated)</label><input type="text" id="rSkills" placeholder="HTML, CSS, JavaScript, SEO" oninput="renderResume()">
+        <label>Experience / Education</label><textarea id="rExp" style="min-height:80px;" placeholder="• Built web apps on GitHub&#10;• B.A. / B.Tech Graduate" oninput="renderResume()"></textarea>
+        <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+        <div id="resume-preview" class="result-box" style="text-align:left; background:#fff; margin-top:1.5rem;"></div>
+      `;
+      renderResume();
+    }
+  }
 
-    function viewDP() {
-      const user = document.getElementById("dpInput").value.trim();
-      if (user) {
-        const url = `https://www.instadp.io/fullsize/${user}`;
-        document.getElementById("dpResult").innerHTML = `<a href='${url}' target='_blank'>View DP in HD</a>`;
+  /* --- Tool Logic --- */
+  function runCompress() {
+    const file = document.getElementById('compFile').files[0];
+    if (!file) return alert('Please select an image first.');
+    const q = document.getElementById('compQuality').value / 100;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width; canvas.height = img.height;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        const dataUrl = canvas.toDataURL('image/jpeg', q);
+        const newKB = Math.round((dataUrl.length * 3 / 4) / 1024);
+        const oldKB = Math.round(file.size / 1024);
+        const res = document.getElementById('compResult');
+        res.style.display = 'block';
+        res.innerHTML = `<p>Original: <b>${oldKB} KB</b> → Compressed: <b>${newKB} KB</b></p>
+          <a href="${dataUrl}" download="compressed-toolxhub.jpg" class="btn" style="display:inline-block;text-decoration:none;">Download Compressed Image</a>`;
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function runJpgToPng() {
+    const file = document.getElementById('pngFile').files[0];
+    if (!file) return alert('Please select an image first.');
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width; canvas.height = img.height;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        const pngUrl = canvas.toDataURL('image/png');
+        const res = document.getElementById('pngResult');
+        res.style.display = 'block';
+        res.innerHTML = `<p>Converted to PNG successfully!</p>
+          <a href="${pngUrl}" download="converted-toolxhub.png" class="btn" style="display:inline-block;text-decoration:none;">Download PNG</a>`;
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadOrigDims(input) {
+    if (!input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        document.getElementById('resW').value = img.width;
+        document.getElementById('resH').value = img.height;
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  function runResize() {
+    const file = document.getElementById('resFile').files[0];
+    const w = parseInt(document.getElementById('resW').value);
+    const h = parseInt(document.getElementById('resH').value);
+    if (!file || !w || !h) return alert('Please select an image and enter valid width & height.');
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const url = canvas.toDataURL('image/png');
+        const res = document.getElementById('resResult');
+        res.style.display = 'block';
+        res.innerHTML = `<p>Resized to <b>${w} × ${h} px</b></p>
+          <a href="${url}" download="resized-${w}x${h}.png" class="btn" style="display:inline-block;text-decoration:none;">Download Resized Image</a>`;
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function runQR() {
+    const text = document.getElementById('qrText').value.trim();
+    if (!text) return alert('Please enter text or a URL.');
+    const box = document.getElementById('qrcode');
+    box.innerHTML = '';
+    new QRCode(box, { text, width: 200, height: 200 });
+    document.getElementById('qrResult').style.display = 'block';
+  }
+
+  function downloadQR() {
+    const img = document.querySelector('#qrcode img') || document.querySelector('#qrcode canvas');
+    if (!img) return;
+    const link = document.createElement('a');
+    link.href = img.src || img.toDataURL('image/png');
+    link.download = 'qrcode-toolxhub.png';
+    link.click();
+  }
+
+  function updateWordCount() {
+    const text = document.getElementById('wcInput').value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const sentences = text.trim() ? text.split(/[.!?]+/).filter(Boolean).length : 0;
+    document.getElementById('wCount').textContent = words;
+    document.getElementById('cCount').textContent = text.length;
+    document.getElementById('sCount').textContent = sentences;
+  }
+
+  function convertCase(type) {
+    const el = document.getElementById('caseInput');
+    if (type === 'upper') el.value = el.value.toUpperCase();
+    if (type === 'lower') el.value = el.value.toLowerCase();
+    if (type === 'title') el.value = el.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  function copyText(id) {
+    const el = document.getElementById(id);
+    el.select();
+    navigator.clipboard.writeText(el.value);
+    alert('Copied to clipboard!');
+  }
+
+  function calcAge() {
+    const dobVal = document.getElementById('dobInput').value;
+    if (!dobVal) return alert('Please select your date of birth.');
+    const dob = new Date(dobVal);
+    const today = new Date();
+    let years = today.getFullYear() - dob.getFullYear();
+    let months = today.getMonth() - dob.getMonth();
+    let days = today.getDate() - dob.getDate();
+    if (days < 0) { months--; days += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+    if (months < 0) { years--; months += 12; }
+    const res = document.getElementById('ageResult');
+    res.style.display = 'block';
+    res.innerHTML = `<h3>${years} Years, ${months} Months, ${days} Days</h3>`;
+  }
+
+  function calcEMI() {
+    const P = parseFloat(document.getElementById('loanAmt').value);
+    const r = parseFloat(document.getElementById('loanRate').value) / 12 / 100;
+    const n = parseFloat(document.getElementById('loanYears').value) * 12;
+    if (!P || !r || !n) return alert('Please fill all fields.');
+    const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const total = emi * n;
+    const interest = total - P;
+    const res = document.getElementById('emiResult');
+    res.style.display = 'block';
+    res.innerHTML = `
+      <p style="font-size:1.2rem;">Monthly EMI: <b>₹${Math.round(emi).toLocaleString('en-IN')}</b></p>
+      <p style="color:#64748b; font-size:0.9rem; margin-top:5px;">Total Interest: ₹${Math.round(interest).toLocaleString('en-IN')} | Total Payment: ₹${Math.round(total).toLocaleString('en-IN')}</p>
+    `;
+  }
+
+  async function mergePDFs() {
+    const files = document.getElementById('pdfFiles').files;
+    if (files.length < 2) return alert('Please select at least 2 PDF files.');
+    const res = document.getElementById('pdfResult');
+    res.style.display = 'block';
+    res.innerHTML = 'Merging PDFs...';
+    try {
+      const mergedPdf = await PDFLib.PDFDocument.create();
+      for (const file of files) {
+        const bytes = await file.arrayBuffer();
+        const pdf = await PDFLib.PDFDocument.load(bytes);
+        const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+        copiedPages.forEach(page => mergedPdf.addPage(page));
       }
+      const mergedBytes = await mergedPdf.save();
+      const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      res.innerHTML = `<p>Merged ${files.length} PDFs successfully!</p>
+        <a href="${url}" download="merged-toolxhub.pdf" class="btn" style="display:inline-block;text-decoration:none;">Download Merged PDF</a>`;
+    } catch (err) {
+      res.innerHTML = 'Error merging PDFs. Make sure files are valid and not password-protected.';
     }
-
-    function genPass() {
-      const len = +document.getElementById("passLength").value;
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()";
-      let pass = "";
-      for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
-      document.getElementById("passResult").innerText = pass;
-    }
-
-    function generateQR() {
-  const qrText = document.getElementById("qrInput").value;
-  const qrContainer = document.getElementById("qrcode");
-  qrContainer.innerHTML = "";
-  const canvas = document.createElement("canvas");
-  qrContainer.appendChild(canvas);
-  QRCode.toCanvas(canvas, qrText, function (error) {
-    if (error) console.error(error);
-  });
-}
-});
-    }
-
-    function getYTThumb() {
-  const url = document.getElementById("ytInput").value.trim();
-  let videoId = '';
-  try {
-    const parsedUrl = new URL(url);
-    if (parsedUrl.hostname.includes('youtu.be')) {
-      videoId = parsedUrl.pathname.slice(1);
-    } else {
-      videoId = parsedUrl.searchParams.get('v');
-    }
-  } catch {
-    document.getElementById("ytResult").innerText = "Invalid YouTube URL";
-    return;
   }
 
-  if (videoId) {
-    document.getElementById("ytResult").innerHTML =
-      `<img src='https://img.youtube.com/vi/${videoId}/maxresdefault.jpg' alt='Thumbnail' style='width:100%; max-width:500px;'>`;
-  } else {
-    document.getElementById("ytResult").innerText = "Invalid YouTube URL";
+  function renderResume() {
+    const name = document.getElementById('rName').value || 'Your Name';
+    const role = document.getElementById('rRole').value || 'Professional Title';
+    const contact = document.getElementById('rContact').value || 'Phone | Email | City';
+    const summary = document.getElementById('rSummary').value || 'Your short career summary will appear here.';
+    const skills = document.getElementById('rSkills').value || 'Skill 1, Skill 2, Skill 3';
+    const exp = (document.getElementById('rExp').value || '• Your work experience or education details').replace(/\n/g, '<br>');
+
+    document.getElementById('resume-preview').innerHTML = `
+      <h2 style="color:#0f172a; margin-bottom:2px;">${name}</h2>
+      <p style="color:#2563eb; font-weight:600; margin-bottom:4px;">${role}</p>
+      <p style="color:#64748b; font-size:0.85rem; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">${contact}</p>
+      <h4 style="margin-bottom:4px;">Summary</h4><p style="font-size:0.9rem; margin-bottom:10px;">${summary}</p>
+      <h4 style="margin-bottom:4px;">Skills</h4><p style="font-size:0.9rem; margin-bottom:10px;">${skills}</p>
+      <h4 style="margin-bottom:4px;">Experience & Education</h4><p style="font-size:0.9rem;">${exp}</p>
+    `;
   }
-}
+
+  renderGrid();
+</script>
+</body>
+</html>
