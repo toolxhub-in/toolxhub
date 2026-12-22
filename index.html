@@ -482,28 +482,51 @@
     <p class="tool-desc" id="wsDesc"></p>
     <div id="wsBody"></div>
   </div>
+  <!-- SEO Guide & FAQ Section (For AdSense & Google Ranking) -->
+  <section style="margin-top:3rem; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:2rem; box-shadow:var(--shadow);">
+    <h2 style="font-size:1.4rem; font-weight:800; margin-bottom:0.8rem;">About ToolX Hub — Free All-in-One Online Utilities</h2>
+    <p style="color:var(--muted); font-size:0.94rem; margin-bottom:1.2rem;">
+      ToolX Hub brings together 21+ essential web utilities and YouTube creator tools in one fast, lightweight platform. Whether you need to compress a passport photo under 20KB or 50KB for online exam forms, convert multiple images into a single PDF, download HD YouTube thumbnails, or calculate monthly loan EMI and GST—everything runs directly in your browser without uploading files to any server.
+    </p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-top:1.2rem;">
+      <div style="background:var(--bg); padding:1.1rem; border-radius:14px; border:1px solid var(--border);">
+        <h3 style="font-size:1rem; margin-bottom:0.35rem;">🎬 YouTube Creator Suite</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">Download MaxRes thumbnails, generate SEO tags & hashtags, create exact timestamp links, and verify channel banner safe zones for Mobile, PC, and TV.</p>
+      </div>
+      <div style="background:var(--bg); padding:1.1rem; border-radius:14px; border:1px solid var(--border);">
+        <h3 style="font-size:1rem; margin-bottom:0.35rem;">🖼️ Exam Form & PDF Tools</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">Resize photos and signatures to exact KB limits, merge multiple PDFs, convert JPG to PNG, and generate high-resolution QR codes offline.</p>
+      </div>
+      <div style="background:var(--bg); padding:1.1rem; border-radius:14px; border:1px solid var(--border);">
+        <h3 style="font-size:1rem; margin-bottom:0.35rem;">🧮 Finance & Student Calculators</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">Instantly compute inclusive/exclusive GST slabs (5%, 12%, 18%, 28%), home/personal loan EMI, exact age, marks percentage, and CGPA conversions.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.15rem; font-weight:700; margin:1.6rem 0 0.7rem;">Frequently Asked Questions (FAQ)</h3>
+    <details style="margin-bottom:0.6rem; background:var(--bg); padding:0.8rem 1rem; border-radius:10px; border:1px solid var(--border);">
+      <summary style="font-weight:700; cursor:pointer;">Are my photos and PDF files safe on ToolX Hub?</summary>
+      <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--muted);">Yes. Every image and PDF tool runs locally inside your web browser using client-side JavaScript. Your files never leave your device.</p>
+    </details>
+    <details style="margin-bottom:0.6rem; background:var(--bg); padding:0.8rem 1rem; border-radius:10px; border:1px solid var(--border);">
+      <summary style="font-weight:700; cursor:pointer;">Is ToolX Hub completely free to use?</summary>
+      <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--muted);">Yes, all 21 tools are free to use without sign-up, watermarks, or daily usage limits.</p>
+    </details>
+  </section>
 </div>
 
 <div id="toast">Copied to clipboard!</div>
 
 <footer>
   <div class="footer-links">
-    <a onclick="openLegal('about')">About Us</a>
-    <a onclick="openLegal('privacy')">Privacy Policy</a>
-    <a onclick="openLegal('terms')">Terms & Conditions</a>
-    <a onclick="openLegal('contact')">Contact Us</a>
+    <a href="about.html">About Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms & Conditions</a>
+    <a href="contact.html">Contact Us</a>
   </div>
   <p>© 2026 ToolX Hub • 21+ Free Online & Creator Tools</p>
 </footer>
 
-<!-- Legal Info Modal -->
-<div id="legalModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal-card">
-    <h3 id="legalTitle" style="margin-bottom:0.8rem;"></h3>
-    <p id="legalText" style="font-size:0.92rem; color:var(--muted);"></p>
-    <button class="btn" onclick="document.getElementById('legalModal').style.display='none'">Close</button>
-  </div>
-</div>
 
 <script>
   const tools = [
