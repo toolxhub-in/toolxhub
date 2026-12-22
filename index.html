@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ToolX Hub - 18+ Free Online Tools: Photo KB Resizer, Image to PDF, PDF Merger, QR Generator, YouTube Thumbnail Downloader, GST & EMI Calculator, Resume Builder.">
-  <title>ToolX Hub - All-in-One Smart Utility Tools</title>
+  <meta name="description" content="ToolX Hub - 21+ Free Smart Online Tools: YouTube Thumbnail & Banner Safe Zone Checker, Photo KB Resizer, Image to PDF, PDF Merger, QR Generator, GST & EMI Calculator, Resume Builder.">
+  <title>ToolX Hub - 21+ Free Smart Online & YouTube Creator Tools</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- External Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -14,23 +14,24 @@
     :root {
       --primary: #4f46e5;
       --primary-hover: #4338ca;
-      --accent: #0ea5e9;
+      --accent: #06b6d4;
+      --yt: #ef4444;
       --bg: #f1f5f9;
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --pill-bg: #eef2ff;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
     }
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #1e293b;
+      --bg: #090d16;
+      --surface: #131b2e;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
-      --pill-bg: #312e81;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      --border: #26334d;
+      --pill-bg: #1e1b4b;
+      --shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.5);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -41,17 +42,18 @@
       transition: background 0.25s, color 0.25s;
     }
 
-    /* Top Navbar */
+    /* Sticky Glass Navbar */
     .navbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
+      backdrop-filter: blur(10px);
     }
     .brand {
       display: flex;
@@ -67,72 +69,116 @@
       color: #fff;
       padding: 4px 10px;
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
     }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
     .theme-btn {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.45rem 0.9rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 99px;
-      font-weight: 600;
-      font-size: 0.85rem;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
+      transition: border-color 0.2s;
     }
+    .theme-btn:hover { border-color: var(--primary); }
 
-    /* Hero Banner */
+    /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0369a1 100%);
+      background: radial-gradient(circle at top right, #312e81, #0f172a 65%, #090d16 100%);
       color: #fff;
-      padding: 3rem 1.2rem 3.5rem;
+      padding: 3rem 1.2rem 3.8rem;
       text-align: center;
       position: relative;
-      overflow: hidden;
     }
     .hero-tag {
-      display: inline-block;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 0.3rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.35rem 1rem;
       border-radius: 99px;
       font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
     }
     .hero h1 {
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-size: clamp(1.75rem, 4.2vw, 2.65rem);
       font-weight: 800;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
       letter-spacing: -0.02em;
+      background: linear-gradient(to right, #ffffff, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .hero p {
       color: #cbd5e1;
-      max-width: 580px;
-      margin: 0 auto 1.5rem;
+      max-width: 600px;
+      margin: 0 auto 1.6rem;
       font-size: 0.98rem;
     }
     .search-wrap {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
-      position: relative;
     }
     .search-wrap input {
       width: 100%;
-      padding: 0.9rem 1.3rem;
-      border-radius: 14px;
-      border: none;
+      padding: 0.95rem 1.35rem;
+      border-radius: 16px;
+      border: 2px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.96);
+      color: #0f172a;
       font-size: 0.98rem;
       font-family: inherit;
       outline: none;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem 3.5rem;
     }
 
-    /* Category Tabs */
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 1.5rem 1.2rem 3rem;
+    /* Recent Bar */
+    .recent-bar {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.3rem;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
     }
+    .recent-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .recent-chip {
+      background: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .recent-chip:hover { border-color: var(--primary); }
+
+    /* Category Tabs */
     .tabs {
       display: flex;
       gap: 0.6rem;
@@ -146,10 +192,10 @@
       background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 0.5rem 1.1rem;
+      padding: 0.55rem 1.15rem;
       border-radius: 99px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s;
@@ -158,77 +204,100 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
     }
 
     /* Tools Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 1.2rem;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 1.4rem;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
     }
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px);
       border-color: var(--primary);
     }
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.9rem;
+      align-items: center;
+      margin-bottom: 0.95rem;
     }
     .card-icon {
       font-size: 1.65rem;
       background: var(--pill-bg);
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 14px;
     }
-    .hot-badge {
-      background: #fef3c7;
-      color: #b45309;
-      font-size: 0.7rem;
-      font-weight: 700;
+    .card-actions { display: flex; align-items: center; gap: 6px; }
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 800;
       padding: 3px 8px;
       border-radius: 6px;
       text-transform: uppercase;
     }
-    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .badge-hot { background: #fef3c7; color: #b45309; }
+    .badge-yt { background: #fee2e2; color: #dc2626; }
+    .fav-btn {
+      background: none;
+      border: none;
+      font-size: 1.15rem;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .fav-btn:hover, .fav-btn.pinned { opacity: 1; transform: scale(1.15); }
+    .card h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 0.35rem; }
     .card p { font-size: 0.85rem; color: var(--muted); }
+    .card-cta {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
 
-    /* Workspace */
+    /* Tool Workspace */
     #workspace {
       display: none;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 2rem;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       box-shadow: var(--shadow);
+      animation: fadeIn 0.22s ease;
     }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
     .back-btn {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 0.55rem 1.1rem;
       border-radius: 10px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       margin-bottom: 1.4rem;
       display: inline-flex;
@@ -236,20 +305,22 @@
       gap: 6px;
     }
     .back-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .tool-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .tool-title { font-size: 1.55rem; font-weight: 800; margin-bottom: 0.3rem; }
     .tool-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.5rem; }
 
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 1rem 0 0.4rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin: 1rem 0 0.4rem; }
     input[type="text"], input[type="number"], input[type="date"], input[type="tel"], input[type="file"], textarea, select {
       width: 100%;
-      padding: 0.75rem 1rem;
+      padding: 0.78rem 1rem;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.95rem;
       font-family: inherit;
+      outline: none;
     }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
     textarea { min-height: 120px; resize: vertical; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 540px) { .row-2 { grid-template-columns: 1fr; } }
@@ -258,8 +329,8 @@
       background: linear-gradient(135deg, var(--primary), #6366f1);
       color: #fff;
       border: none;
-      padding: 0.8rem 1.4rem;
-      border-radius: 10px;
+      padding: 0.82rem 1.45rem;
+      border-radius: 12px;
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
@@ -277,28 +348,46 @@
 
     .result-box {
       margin-top: 1.4rem;
-      padding: 1.2rem;
+      padding: 1.25rem;
       background: var(--bg);
-      border: 1px dashed var(--primary);
-      border-radius: 12px;
+      border: 1.5px dashed var(--primary);
+      border-radius: 14px;
       text-align: center;
     }
     .stats-row { display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap; }
     .stat-pill {
       background: var(--pill-bg);
       color: var(--primary);
-      padding: 0.5rem 1rem;
+      padding: 0.55rem 1rem;
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.9rem;
     }
     [data-theme="dark"] .stat-pill { color: #c7d2fe; }
 
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease;
+      z-index: 200;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
     /* Footer & Legal Modal */
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 2rem 1rem;
+      padding: 2.2rem 1rem;
       text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
@@ -306,14 +395,14 @@
     .footer-links {
       display: flex;
       justify-content: center;
-      gap: 1.2rem;
+      gap: 1.3rem;
       flex-wrap: wrap;
       margin-bottom: 0.8rem;
     }
     .footer-links a {
       color: var(--text);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
     .footer-links a:hover { color: var(--primary); }
@@ -322,7 +411,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.65);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -334,7 +423,7 @@
       max-width: 550px;
       width: 100%;
       padding: 1.8rem;
-      border-radius: 16px;
+      border-radius: 18px;
       max-height: 80vh;
       overflow-y: auto;
     }
@@ -352,28 +441,40 @@
   <div class="brand" onclick="goHome()">
     <span class="brand-badge">⚡ TX</span> ToolX Hub
   </div>
-  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+  <div class="nav-actions">
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+  </div>
 </nav>
 
 <section class="hero">
-  <div class="hero-tag">✨ 18 Free Smart Tools • No Sign-Up Required</div>
-  <h1>Every Daily Utility Tool in One Place</h1>
-  <p>Compress photos to exact KB, merge PDFs, download HD thumbnails, calculate EMI & GST—100% browser-based and private.</p>
+  <div class="hero-tag">🚀 21 Free Smart Tools • Creator & Daily Utilities</div>
+  <h1>Every Smart Tool You Need, In One Place</h1>
+  <p>YouTube creator utilities, exact KB photo resizer, PDF merger, GST & EMI calculators—100% browser-based & private.</p>
   <div class="search-wrap">
-    <input type="text" id="searchInput" placeholder="Search 18+ tools (e.g. KB Resizer, PDF, WhatsApp, GST)..." onkeyup="filterTools()">
+    <input type="text" id="searchInput" placeholder="Search 21+ tools (e.g. YouTube, Banner, KB Resizer, PDF, GST)..." onkeyup="filterTools()">
   </div>
 </section>
 
 <div class="container">
-  <div id="categoryTabs" class="tabs">
-    <button class="tab active" onclick="setCat('all', this)">All Tools (18)</button>
-    <button class="tab" onclick="setCat('media', this)">Image & PDF (6)</button>
-    <button class="tab" onclick="setCat('calc', this)">Calculators (5)</button>
-    <button class="tab" onclick="setCat('text', this)">Text & Social (7)</button>
+  <!-- Recently Used Bar -->
+  <div id="recentBar" class="recent-bar">
+    <span class="recent-label">⏱️ Recent:</span>
+    <div id="recentList" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
   </div>
 
+  <!-- Category Tabs -->
+  <div id="categoryTabs" class="tabs">
+    <button class="tab active" onclick="setCat('all', this)">All Tools (21)</button>
+    <button class="tab" onclick="setCat('yt', this)">🎬 YouTube Tools (4)</button>
+    <button class="tab" onclick="setCat('media', this)">🖼️ Image & PDF (6)</button>
+    <button class="tab" onclick="setCat('calc', this)">🧮 Calculators (5)</button>
+    <button class="tab" onclick="setCat('text', this)">✍️ Text & Social (6)</button>
+  </div>
+
+  <!-- Tools Grid -->
   <div id="homeGrid" class="grid"></div>
 
+  <!-- Active Tool Workspace -->
   <div id="workspace">
     <button class="back-btn" onclick="goHome()">← Back to All Tools</button>
     <h2 class="tool-title" id="wsTitle"></h2>
@@ -382,6 +483,8 @@
   </div>
 </div>
 
+<div id="toast">Copied to clipboard!</div>
+
 <footer>
   <div class="footer-links">
     <a onclick="openLegal('about')">About Us</a>
@@ -389,7 +492,7 @@
     <a onclick="openLegal('terms')">Terms & Conditions</a>
     <a onclick="openLegal('contact')">Contact Us</a>
   </div>
-  <p>© 2026 ToolX Hub • Fast, Free & Secure Online Utilities</p>
+  <p>© 2026 ToolX Hub • 21+ Free Online & Creator Tools</p>
 </footer>
 
 <!-- Legal Info Modal -->
@@ -403,24 +506,29 @@
 
 <script>
   const tools = [
-    // Media & PDF
-    { id: 'kbresize', cat: 'media', hot: true, icon: '🪪', name: 'Photo & Sign KB Resizer', desc: 'Compress photo/signature to exact 20KB or 50KB for exam & govt forms.' },
-    { id: 'img2pdf', cat: 'media', hot: true, icon: '📑', name: 'Image to PDF Converter', desc: 'Convert single or multiple JPG/PNG photos into one clean PDF file.' },
+    // YouTube Creator Tools (4)
+    { id: 'ytthumb', cat: 'yt', badge: 'yt', icon: '🎬', name: 'YT Thumbnail Downloader', desc: 'Download HD & MaxRes thumbnails from any YouTube video URL.' },
+    { id: 'yttags', cat: 'yt', badge: 'yt', icon: '🏷️', name: 'YT Tags & Hashtag Gen', desc: 'Generate SEO-ready YouTube tags and hashtags for your video topic.' },
+    { id: 'yttime', cat: 'yt', badge: 'yt', icon: '⏱️', name: 'YT Timestamp Link Gen', desc: 'Create a shareable YouTube link starting at an exact minute & second.' },
+    { id: 'ytbanner', cat: 'yt', badge: 'yt', icon: '📺', name: 'YT Banner Safe-Area Check', desc: 'Preview channel banner safe zones across Mobile, Desktop & TV.' },
+
+    // Image & PDF Tools (6)
+    { id: 'kbresize', cat: 'media', badge: 'hot', icon: '🪪', name: 'Photo & Sign KB Resizer', desc: 'Compress photo/signature to exact 20KB or 50KB for exam & govt forms.' },
+    { id: 'img2pdf', cat: 'media', badge: 'hot', icon: '📑', name: 'Image to PDF Converter', desc: 'Convert single or multiple JPG/PNG photos into one clean PDF file.' },
     { id: 'pdf', cat: 'media', icon: '📄', name: 'PDF Merger', desc: 'Combine multiple PDF documents into a single PDF file.' },
     { id: 'compress', cat: 'media', icon: '🗜️', name: 'Image Compressor', desc: 'Reduce image file size smoothly with custom quality slider.' },
     { id: 'jpg2png', cat: 'media', icon: '🔄', name: 'JPG to PNG Converter', desc: 'Convert JPG or WebP photos into lossless PNG format.' },
     { id: 'resize', cat: 'media', icon: '📐', name: 'Pixel Image Resizer', desc: 'Resize image width and height in exact pixels.' },
 
-    // Calculators
-    { id: 'emi', cat: 'calc', hot: true, icon: '💰', name: 'EMI Calculator', desc: 'Calculate monthly loan EMI, total interest, and total payable amount.' },
-    { id: 'gst', cat: 'calc', hot: true, icon: '🧾', name: 'GST Calculator', desc: 'Add or remove 5%, 12%, 18%, or 28% GST from any amount.' },
+    // Calculators (5)
+    { id: 'emi', cat: 'calc', badge: 'hot', icon: '💰', name: 'EMI Calculator', desc: 'Calculate monthly loan EMI, total interest, and total payable amount.' },
+    { id: 'gst', cat: 'calc', badge: 'hot', icon: '🧾', name: 'GST Calculator', desc: 'Add or remove 5%, 12%, 18%, or 28% GST from any amount.' },
     { id: 'age', cat: 'calc', icon: '🎂', name: 'Age Calculator', desc: 'Find your exact age in years, months, and days.' },
     { id: 'percent', cat: 'calc', icon: '📊', name: 'Percentage & CGPA Calc', desc: 'Calculate exam marks percentage or convert CGPA to percentage.' },
     { id: 'unit', cat: 'calc', icon: '📏', name: 'Unit Converter', desc: 'Convert Length (Feet/Meter), Weight (Kg/Lb), and Area (Sq.Ft/Sq.M).' },
 
-    // Text & Social
-    { id: 'wa', cat: 'text', hot: true, icon: '💬', name: 'WhatsApp Direct Chat', desc: 'Send WhatsApp messages without saving phone numbers + create links.' },
-    { id: 'ytthumb', cat: 'text', hot: true, icon: '🎬', name: 'YT Thumbnail Downloader', desc: 'Download HD & MaxRes thumbnails from any YouTube video link.' },
+    // Text & Social Tools (6)
+    { id: 'wa', cat: 'text', badge: 'hot', icon: '💬', name: 'WhatsApp Direct Chat', desc: 'Send WhatsApp messages without saving phone numbers + create links.' },
     { id: 'qr', cat: 'text', icon: '📱', name: 'QR Code Generator', desc: 'Generate instant downloadable QR codes for URLs, UPI, or text.' },
     { id: 'pass', cat: 'text', icon: '🔐', name: 'Strong Password Generator', desc: 'Create unbreakable random passwords with one click.' },
     { id: 'word', cat: 'text', icon: '📝', name: 'Word & Character Counter', desc: 'Live word, character, and sentence counter for writers.' },
@@ -429,11 +537,40 @@
   ];
 
   let currentCat = 'all';
+  let favs = JSON.parse(localStorage.getItem('tx_favs') || '[]');
+  let recents = JSON.parse(localStorage.getItem('tx_recents') || '[]');
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
 
   function toggleTheme() {
     const isDark = document.body.getAttribute('data-theme') === 'dark';
     document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    document.getElementById('themeBtn').textContent = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+    document.getElementById('themeBtn').textContent = isDark ? '🌙 Dark' : '☀️ Light';
+  }
+
+  function toggleFav(e, id) {
+    e.stopPropagation();
+    if (favs.includes(id)) favs = favs.filter(x => x !== id);
+    else favs.push(id);
+    localStorage.setItem('tx_favs', JSON.stringify(favs));
+    filterTools();
+    showToast(favs.includes(id) ? 'Pinned to top!' : 'Removed from pinned');
+  }
+
+  function renderRecents() {
+    const bar = document.getElementById('recentBar');
+    const list = document.getElementById('recentList');
+    if (!recents.length) { bar.style.display = 'none'; return; }
+    bar.style.display = 'flex';
+    list.innerHTML = recents.map(id => {
+      const t = tools.find(x => x.id === id);
+      return t ? `<span class="recent-chip" onclick="openTool('${t.id}')">${t.icon} ${t.name}</span>` : '';
+    }).join('');
   }
 
   function setCat(cat, el) {
@@ -450,40 +587,101 @@
       const matchText = t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
       return matchCat && matchText;
     });
+    // Sort pinned favorites first
+    filtered.sort((a, b) => (favs.includes(b.id) ? 1 : 0) - (favs.includes(a.id) ? 1 : 0));
     renderGrid(filtered);
   }
 
   function renderGrid(list = tools) {
-    document.getElementById('homeGrid').innerHTML = list.map(t => `
-      <div class="card" onclick="openTool('${t.id}')">
-        <div>
-          <div class="card-top">
-            <div class="card-icon">${t.icon}</div>
-            ${t.hot ? '<span class="hot-badge">Popular</span>' : ''}
+    document.getElementById('homeGrid').innerHTML = list.map(t => {
+      const isPinned = favs.includes(t.id);
+      const badgeHtml = t.badge === 'yt'
+        ? '<span class="badge badge-yt">YouTube</span>'
+        : (t.badge === 'hot' ? '<span class="badge badge-hot">Popular</span>' : '');
+      return `
+        <div class="card" onclick="openTool('${t.id}')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">${t.icon}</div>
+              <div class="card-actions">
+                ${badgeHtml}
+                <button class="fav-btn ${isPinned ? 'pinned' : ''}" onclick="toggleFav(event, '${t.id}')" title="Pin tool">${isPinned ? '⭐' : '☆'}</button>
+              </div>
+            </div>
+            <h3>${t.name}</h3>
+            <p>${t.desc}</p>
           </div>
-          <h3>${t.name}</h3>
-          <p>${t.desc}</p>
+          <span class="card-cta">Open Tool →</span>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   function goHome() {
     document.getElementById('workspace').style.display = 'none';
     document.getElementById('homeGrid').style.display = 'grid';
     document.getElementById('categoryTabs').style.display = 'flex';
+    renderRecents();
   }
 
   function openTool(id) {
     const tool = tools.find(t => t.id === id);
+    recents = [id, ...recents.filter(x => x !== id)].slice(0, 4);
+    localStorage.setItem('tx_recents', JSON.stringify(recents));
+
     document.getElementById('homeGrid').style.display = 'none';
     document.getElementById('categoryTabs').style.display = 'none';
+    document.getElementById('recentBar').style.display = 'none';
     document.getElementById('workspace').style.display = 'block';
     document.getElementById('wsTitle').textContent = `${tool.icon} ${tool.name}`;
     document.getElementById('wsDesc').textContent = tool.desc;
     const body = document.getElementById('wsBody');
 
-    if (id === 'kbresize') {
+    /* --- YouTube Tools --- */
+    if (id === 'ytthumb') {
+      body.innerHTML = `
+        <label>Paste YouTube Video URL</label>
+        <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=...">
+        <button class="btn" onclick="getYTThumb()">Get HD Thumbnails</button>
+        <div id="ytResult" class="result-box" style="display:none;"></div>
+      `;
+    }
+    else if (id === 'yttags') {
+      body.innerHTML = `
+        <label>Enter Video Topic or Title</label>
+        <input type="text" id="ytTopic" placeholder="e.g. South Indian Movie Edit or True Crime Documentary">
+        <button class="btn" onclick="genYTTags()">Generate SEO Tags & Hashtags</button>
+        <div id="ytTagRes" class="result-box" style="display:none; text-align:left;"></div>
+      `;
+    }
+    else if (id === 'yttime') {
+      body.innerHTML = `
+        <label>YouTube Video URL</label>
+        <input type="text" id="ytTimeUrl" placeholder="https://www.youtube.com/watch?v=...">
+        <div class="row-2">
+          <div><label>Start Minute</label><input type="number" id="ytMin" value="1" min="0"></div>
+          <div><label>Start Second</label><input type="number" id="ytSec" value="30" min="0" max="59"></div>
+        </div>
+        <button class="btn" onclick="genYTTime()">Generate Timestamp Link</button>
+        <div id="ytTimeRes" class="result-box" style="display:none;"></div>
+      `;
+    }
+    else if (id === 'ytbanner') {
+      body.innerHTML = `
+        <label>Upload Channel Banner (Recommended: 2560 × 1440 px)</label>
+        <input type="file" accept="image/*" onchange="previewBanner(this)">
+        <div id="bannerBox" style="display:none; margin-top:1.2rem;">
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:8px;">Yellow dashed center box = <b>Mobile & Desktop Safe Area</b> (Keep logo & text inside this zone)</p>
+          <div style="position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:12px; border:2px solid var(--primary);">
+            <img id="bannerImg" style="width:100%; height:100%; object-fit:cover;">
+            <div style="position:absolute; top:35%; left:20%; width:60%; height:30%; border:2px dashed #facc15; background:rgba(250,204,21,0.16); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:0.8rem; text-shadow:0 1px 4px #000;">SAFE ZONE (MOBILE / PC)</div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- Image & PDF Tools --- */
+    else if (id === 'kbresize') {
       body.innerHTML = `
         <label>Select Photo or Signature</label>
         <input type="file" id="kbFile" accept="image/*">
@@ -539,6 +737,8 @@
         <div id="resResult" class="result-box" style="display:none;"></div>
       `;
     }
+
+    /* --- Calculators --- */
     else if (id === 'emi') {
       body.innerHTML = `
         <label>Loan Amount (₹)</label><input type="number" id="loanAmt" placeholder="e.g. 500000">
@@ -613,6 +813,8 @@
         <div id="unitResult" class="result-box" style="display:none;"></div>
       `;
     }
+
+    /* --- Text & Social Tools --- */
     else if (id === 'wa') {
       body.innerHTML = `
         <label>Phone Number (with Country Code, e.g. 919876543210)</label>
@@ -621,14 +823,6 @@
         <textarea id="waMsg" style="min-height:80px;" placeholder="Hello! I wanted to connect..."></textarea>
         <button class="btn" onclick="openWA()">Open WhatsApp Chat</button>
         <button class="btn btn-sec" onclick="copyWALink()">Copy Direct Link</button>
-      `;
-    }
-    else if (id === 'ytthumb') {
-      body.innerHTML = `
-        <label>Paste YouTube Video URL</label>
-        <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=...">
-        <button class="btn" onclick="getYTThumb()">Get Thumbnails</button>
-        <div id="ytResult" class="result-box" style="display:none;"></div>
       `;
     }
     else if (id === 'qr') {
@@ -679,7 +873,7 @@
           <div><label>Full Name</label><input type="text" id="rName" placeholder="Rajan Kumar" oninput="renderResume()"></div>
           <div><label>Job Title / Role</label><input type="text" id="rRole" placeholder="Digital Creator & Web Developer" oninput="renderResume()"></div>
         </div>
-        <label>Contact Details</label><input type="text" id="rContact" placeholder="+91 9876543210 | email@example.com | Bihar, India" oninput="renderResume()">
+        <label>Contact Details</label><input type="text" id="rContact" placeholder="+91 9876543210 | email@example.com | India" oninput="renderResume()">
         <label>Summary</label><textarea id="rSummary" style="min-height:65px;" placeholder="Motivated professional skilled in..." oninput="renderResume()"></textarea>
         <label>Skills</label><input type="text" id="rSkills" placeholder="HTML, CSS, JavaScript, Video Editing, SEO" oninput="renderResume()">
         <label>Experience & Education</label><textarea id="rExp" style="min-height:80px;" placeholder="• Built ToolX Hub web platform&#10;• Graduate" oninput="renderResume()"></textarea>
@@ -690,7 +884,60 @@
     }
   }
 
-  /* --- All Tools Logic --- */
+  /* --- YouTube Logic --- */
+  function getYTThumb() {
+    const url = document.getElementById('ytUrl').value.trim();
+    const match = url.match(/(?:v=|\/|youtu\.be\/)([0-9A-Za-z_-]{11})/);
+    if (!match) return alert('Enter a valid YouTube video URL.');
+    const id = match[1];
+    const hd = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+    const hq = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+    const res = document.getElementById('ytResult');
+    res.style.display = 'block';
+    res.innerHTML = `<img src="${hq}" style="max-width:100%;border-radius:10px;margin-bottom:10px;"><br>
+      <a href="${hd}" target="_blank" class="btn" style="display:inline-block;text-decoration:none;">Open MaxRes HD</a>
+      <a href="${hq}" target="_blank" class="btn btn-sec" style="display:inline-block;text-decoration:none;">Open Standard HQ</a>`;
+  }
+
+  function genYTTags() {
+    const t = document.getElementById('ytTopic').value.trim();
+    if (!t) return alert('Enter a video topic.');
+    const clean = t.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+    const words = clean.split(/\s+/).filter(Boolean);
+    const joined = words.join('');
+    const tags = [t, `${t} video`, `${t} 2026`, `best ${t}`, `${t} hindi`, `${t} full video`, ...words].join(', ');
+    const hashtags = [`#${joined}`, ...words.map(w => `#${w}`), '#youtube', '#trending', '#viral'].slice(0, 8).join(' ');
+    const res = document.getElementById('ytTagRes');
+    res.style.display = 'block';
+    res.innerHTML = `<p><b>SEO Tags:</b><br><span style="font-size:0.88rem;">${tags}</span></p>
+      <button class="btn btn-sec" onclick="navigator.clipboard.writeText('${tags}');showToast('Tags copied!')">Copy Tags</button>
+      <p style="margin-top:12px;"><b>Hashtags:</b><br><span style="font-size:0.88rem;color:var(--primary);">${hashtags}</span></p>
+      <button class="btn btn-sec" onclick="navigator.clipboard.writeText('${hashtags}');showToast('Hashtags copied!')">Copy Hashtags</button>`;
+  }
+
+  function genYTTime() {
+    const url = document.getElementById('ytTimeUrl').value.trim();
+    const match = url.match(/(?:v=|\/|youtu\.be\/)([0-9A-Za-z_-]{11})/);
+    if (!match) return alert('Enter a valid YouTube link.');
+    const totalSec = (parseInt(document.getElementById('ytMin').value || 0) * 60) + parseInt(document.getElementById('ytSec').value || 0);
+    const finalLink = `https://youtu.be/${match[1]}?t=${totalSec}`;
+    const res = document.getElementById('ytTimeRes');
+    res.style.display = 'block';
+    res.innerHTML = `<p style="word-break:break-all;font-weight:700;">${finalLink}</p>
+      <button class="btn" onclick="navigator.clipboard.writeText('${finalLink}');showToast('Timestamp link copied!')">Copy Link</button>`;
+  }
+
+  function previewBanner(input) {
+    if (!input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('bannerImg').src = e.target.result;
+      document.getElementById('bannerBox').style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  /* --- Image & PDF Logic --- */
   function runKBResize() {
     const file = document.getElementById('kbFile').files[0];
     const targetKB = parseFloat(document.getElementById('targetKB').value);
@@ -700,11 +947,7 @@
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement('canvas');
-        let scale = 1;
-        let q = 0.9;
-        let dataUrl = '';
-        let sizeKB = 9999;
-
+        let scale = 1, q = 0.9, dataUrl = '', sizeKB = 9999;
         for (let i = 0; i < 15; i++) {
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
@@ -801,10 +1044,9 @@
         const canvas = document.createElement('canvas');
         canvas.width = img.width; canvas.height = img.height;
         canvas.getContext('2d').drawImage(img, 0, 0);
-        const url = canvas.toDataURL('image/png');
         const res = document.getElementById('pngResult');
         res.style.display = 'block';
-        res.innerHTML = `<a href="${url}" download="converted.png" class="btn" style="display:inline-block;text-decoration:none;">Download PNG</a>`;
+        res.innerHTML = `<a href="${canvas.toDataURL('image/png')}" download="converted.png" class="btn" style="display:inline-block;text-decoration:none;">Download PNG</a>`;
       };
       img.src = e.target.result;
     };
@@ -843,6 +1085,7 @@
     reader.readAsDataURL(file);
   }
 
+  /* --- Calculators & Social Logic --- */
   function calcEMI() {
     const P = parseFloat(document.getElementById('loanAmt').value);
     const r = parseFloat(document.getElementById('loanRate').value) / 12 / 100;
@@ -863,13 +1106,9 @@
     if (!amt) return alert('Enter an amount.');
     let gst, finalAmt, baseAmt;
     if (type === 'add') {
-      baseAmt = amt;
-      gst = (amt * rate) / 100;
-      finalAmt = amt + gst;
+      baseAmt = amt; gst = (amt * rate) / 100; finalAmt = amt + gst;
     } else {
-      finalAmt = amt;
-      baseAmt = amt / (1 + rate / 100);
-      gst = finalAmt - baseAmt;
+      finalAmt = amt; baseAmt = amt / (1 + rate / 100); gst = finalAmt - baseAmt;
     }
     const res = document.getElementById('gstResult');
     res.style.display = 'block';
@@ -928,21 +1167,7 @@
     return `https://wa.me/${num}${msg ? '?text=' + msg : ''}`;
   }
   function openWA() { const u = getWALink(); if (u) window.open(u, '_blank'); }
-  function copyWALink() { const u = getWALink(); if (u) { navigator.clipboard.writeText(u); alert('WhatsApp link copied!'); } }
-
-  function getYTThumb() {
-    const url = document.getElementById('ytUrl').value.trim();
-    const match = url.match(/(?:v=|\/)([0-9A-Za-z_-]{11}).*/);
-    if (!match) return alert('Enter a valid YouTube video URL.');
-    const id = match[1];
-    const hd = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
-    const hq = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
-    const res = document.getElementById('ytResult');
-    res.style.display = 'block';
-    res.innerHTML = `<img src="${hq}" style="max-width:100%;border-radius:10px;margin-bottom:10px;"><br>
-      <a href="${hd}" target="_blank" class="btn" style="display:inline-block;text-decoration:none;">Open HD Thumbnail</a>
-      <a href="${hq}" target="_blank" class="btn btn-sec" style="display:inline-block;text-decoration:none;">Open Standard</a>`;
-  }
+  function copyWALink() { const u = getWALink(); if (u) { navigator.clipboard.writeText(u); showToast('WhatsApp link copied!'); } }
 
   function runQR() {
     const text = document.getElementById('qrText').value.trim();
@@ -969,7 +1194,7 @@
     const res = document.getElementById('passResult');
     res.style.display = 'block';
     res.innerHTML = `<p style="font-size:1.2rem;font-weight:800;letter-spacing:1px;word-break:break-all;">${pass}</p>
-      <button class="btn btn-sec" onclick="navigator.clipboard.writeText('${pass}');alert('Copied!')">Copy Password</button>`;
+      <button class="btn btn-sec" onclick="navigator.clipboard.writeText('${pass}');showToast('Password copied!')">Copy Password</button>`;
   }
 
   function updateWordCount() {
@@ -990,7 +1215,7 @@
     const el = document.getElementById(id);
     el.select();
     navigator.clipboard.writeText(el.value);
-    alert('Copied!');
+    showToast('Text copied!');
   }
 
   function renderResume() {
@@ -1012,9 +1237,9 @@
 
   function openLegal(type) {
     const data = {
-      about: ['About ToolX Hub', 'ToolX Hub is a free, browser-based utility platform built to simplify daily digital tasks like image compression, PDF management, and financial calculations without uploading user files to any server.'],
+      about: ['About ToolX Hub', 'ToolX Hub is a free, browser-based utility and creator platform built to simplify daily digital tasks like YouTube thumbnail & banner checks, image compression, PDF management, and financial calculations without uploading user files to any server.'],
       privacy: ['Privacy Policy', 'We respect your privacy. All image, PDF, and text processing happens locally inside your web browser. We do not store, view, or upload your personal files on external servers.'],
-      terms: ['Terms & Conditions', 'All tools on ToolX Hub are provided free of charge for personal and educational use. Please verify critical financial or exam form outputs before final submission.'],
+      terms: ['Terms & Conditions', 'All tools on ToolX Hub are provided free of charge for personal, creator, and educational use. Please verify critical financial or exam form outputs before final submission.'],
       contact: ['Contact Us', 'For suggestions, feedback, or business inquiries, reach out to us via our official GitHub repository: github.com/instadown999/toolxhub']
     };
     document.getElementById('legalTitle').textContent = data[type][0];
@@ -1022,7 +1247,8 @@
     document.getElementById('legalModal').style.display = 'flex';
   }
 
-  renderGrid();
+  renderRecents();
+  filterTools();
 </script>
 </body>
 </html>
