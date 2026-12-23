@@ -524,11 +524,30 @@
     <a href="terms.html">Terms & Conditions</a>
     <a href="contact.html">Contact Us</a>
   </div>
+  <div style="margin: 0.75rem auto; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-size: 0.84rem; font-weight: 600;">
+    <span>👁️ Total Visits:</span>
+    <span id="visitCount" style="color: var(--primary); font-weight: 800;">Loading...</span>
+  </div>
   <p>© 2026 ToolX Hub • 21+ Free Online & Creator Tools</p>
 </footer>
 
 
+
 <script>
+    // Live Visitor Counter
+  fetch('https://api.counterapi.dev/v1/toolxhub-in/visits/up')
+    .then(res => res.json())
+    .then(data => {
+      const el = document.getElementById('visitCount');
+      if (el && data && data.count) {
+        el.textContent = data.count.toLocaleString('en-IN');
+      }
+    })
+    .catch(() => {
+      const el = document.getElementById('visitCount');
+      if (el) el.parentElement.style.display = 'none';
+    });
+
   const tools = [
     // YouTube Creator Tools (4)
     { id: 'ytthumb', cat: 'yt', badge: 'yt', icon: '🎬', name: 'YT Thumbnail Downloader', desc: 'Download HD & MaxRes thumbnails from any YouTube video URL.' },
