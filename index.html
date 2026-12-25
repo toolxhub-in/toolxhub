@@ -534,19 +534,34 @@
 
 
 <script>
-      // Live Visitor Counter (with Automatic Backup)
+        // Unique Daily Visitor Counter (1 count per browser per day)
   (async function updateVisits() {
     const el = document.getElementById('visitCount');
     if (!el) return;
+
+    const today = new Date().toISOString().slice(0, 10);
+    const lastVisit = localStorage.getItem('tx_last_visit');
+    const isNewVisit = lastVisit !== today;
+
+    const endpoint = isNewVisit
+      ? 'https://api.counterapi.dev/v1/toolxhub-in/visits/up'
+      : 'https://api.counterapi.dev/v1/toolxhub-in/visits';
+
     try {
-      const res = await fetch('https://abacus.jasoncameron.dev/hit/toolxhub-in/visits');
+      const res = await fetch(endpoint);
       const data = await res.json();
-      if (data && typeof data.value === 'number') {
-        el.textContent = data.value.toLocaleString('en-IN');
+      if (data && typeof data.count === 'number') {
+        el.textContent = data.count.toLocaleString('en-IN');
+        if (isNewVisit) {
+          localStorage.setItem('tx_last_visit', today);
+        }
         return;
       }
     } catch (e) {}
-    try {
+
+    el.parentElement.style.display = 'none';
+  })();
+
       const res2 = await fetch('https://api.counterapi.dev/v1/toolxhub-in/visits/up');
       const data2 = await res2.json();
       if (data2 && typeof data2.count === 'number') {
