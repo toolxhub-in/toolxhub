@@ -562,17 +562,6 @@
     el.parentElement.style.display = 'none';
   })();
 
-      const res2 = await fetch('https://api.counterapi.dev/v1/toolxhub-in/visits/up');
-      const data2 = await res2.json();
-      if (data2 && typeof data2.count === 'number') {
-        el.textContent = data2.count.toLocaleString('en-IN');
-        return;
-      }
-    } catch (e) {}
-    el.parentElement.style.display = 'none';
-  })();
-
-
   const tools = [
     // YouTube Creator Tools (4)
     { id: 'ytthumb', cat: 'yt', badge: 'yt', icon: '🎬', name: 'YT Thumbnail Downloader', desc: 'Download HD & MaxRes thumbnails from any YouTube video URL.' },
