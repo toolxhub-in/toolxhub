@@ -533,50 +533,6 @@
 
 
 
-
-    // Reliable Unique Daily Visitor Counter
-  (async function updateVisits() {
-    const el = document.getElementById('visitCount');
-    if (!el) return;
-
-    const today = new Date().toISOString().slice(0, 10);
-    const lastVisit = localStorage.getItem('tx_last_visit');
-    const isNewVisit = lastVisit !== today;
-
-    // Primary API: Abacus (Fast & Reliable)
-    const primaryUrl = isNewVisit
-      ? 'https://abacus.jasoncameron.dev/hit/toolxhub-in/visits'
-      : 'https://abacus.jasoncameron.dev/get/toolxhub-in/visits';
-
-    try {
-      const res = await fetch(primaryUrl);
-      const data = await res.json();
-      if (data && typeof data.value === 'number') {
-        el.textContent = data.value.toLocaleString('en-IN');
-        if (isNewVisit) localStorage.setItem('tx_last_visit', today);
-        return;
-      }
-    } catch (e) {}
-
-    // Backup API: CounterAPI
-    const backupUrl = isNewVisit
-      ? 'https://api.counterapi.dev/v1/toolxhub-in/visits/up'
-      : 'https://api.counterapi.dev/v1/toolxhub-in/visits';
-
-    try {
-      const res2 = await fetch(backupUrl);
-      const data2 = await res2.json();
-      if (data2 && typeof data2.count === 'number') {
-        el.textContent = data2.count.toLocaleString('en-IN');
-        if (isNewVisit) localStorage.setItem('tx_last_visit', today);
-        return;
-      }
-    } catch (e) {}
-
-    // Fallback if offline/blocked (keeps badge visible)
-    el.textContent = '1+';
-  })();
-
 <script>
         // Unique Daily Visitor Counter (1 count per browser per day)
   (async function updateVisits() {
